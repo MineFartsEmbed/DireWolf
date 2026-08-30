@@ -1,5 +1,12 @@
 #!/bin/sh
 
+pkgs=(libgps30t64 libgps-dev libhamlib4t64 libhamlib-dev)
+for pkg in "${pkgs[@]}"; do
+    if ! dpkg -s "$pkg" >/dev/null 2>&1; then
+        sudo apt install -y "$pkg"
+    fi
+done
+
 # Get the folder where this script is located
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
